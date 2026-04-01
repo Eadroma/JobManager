@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create:*)",
+      "Bash(printf 'y\\\\njobmanager\\\\n')",
+      "Bash(npm install:*)",
+      "Bash(npx prisma:*)",
+      "Bash(npm run:*)",
+      "WebFetch(domain:docs.indeed.com)",
+      "WebSearch",
+      "Bash(git config:*)"
+    ]
+  }
+}

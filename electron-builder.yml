@@ -1,0 +1,50 @@
+appId: com.jobmanager.app
+productName: JobManager
+copyright: Copyright © 2025
+
+directories:
+  buildResources: build
+  output: dist
+
+files:
+  - out/**/*
+  - node_modules/.prisma/**/*
+  - node_modules/@prisma/client/**/*
+  - node_modules/prisma/**/*
+
+extraResources:
+  - from: node_modules/.prisma
+    to: .prisma
+    filter:
+      - "**/*"
+
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: JobManager-Setup-${version}.exe
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: JobManager
+
+mac:
+  icon: build/icon.icns
+  category: public.app-category.productivity
+  target:
+    - dmg
+
+linux:
+  icon: build/icon.png
+  target:
+    - AppImage
+
+publish: null
